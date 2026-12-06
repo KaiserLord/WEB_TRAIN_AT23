@@ -11,3 +11,21 @@
   - Reflected XSS, trong đó script độc hại xuất phát từ yêu cầu HTTP hiện tại.
   - Stored XSS, trong đó script độc hại xuất phát từ cơ sở dữ liệu của website.
   - DOM-based XSS, trong đó lỗ hổng tồn tại trong mã phía client thay vì mã phía server.
+### 5. XSS có thể được sử dụng để làm gì?
+- Kẻ tấn công khai thác thành công một lỗ hổng cross-site scripting thường có khả năng:
+  - Mạo danh hoặc giả làm người dùng nạn nhân.
+  - Thực hiện bất kỳ hành động nào mà người dùng đó có thể thực hiện.
+  - Đọc bất kỳ dữ liệu nào mà người dùng đó có quyền truy cập.
+  - Thu thập thông tin đăng nhập của người dùng.
+  - Thực hiện thay đổi giao diện website trái phép (virtual defacement).
+  - Chèn chức năng Trojan vào website.
+### 6.Tác động của các lỗ hổng XSS
+- Tác động thực tế của một cuộc tấn công XSS thường phụ thuộc vào bản chất của ứng dụng, chức năng và dữ liệu của nó, cũng như trạng thái quyền hạn của người dùng bị xâm phạm. Ví dụ:
+  - Trong một ứng dụng cung cấp thông tin dạng brochureware, nơi tất cả người dùng đều ẩn danh và mọi thông tin đều công khai, tác động thường sẽ rất nhỏ.
+  - Trong một ứng dụng lưu trữ dữ liệu nhạy cảm, chẳng hạn như giao dịch ngân hàng, email hoặc hồ sơ chăm sóc sức khỏe, tác động thường sẽ nghiêm trọng.
+  - Nếu người dùng bị xâm phạm có quyền hạn cao trong ứng dụng, thì tác động nhìn chung sẽ ở mức nghiêm trọng nhất, cho phép kẻ tấn công chiếm toàn quyền kiểm soát ứng dụng dễ bị tổn thương và xâm phạm tất cả người dùng cùng dữ liệu của họ.
+### 7. Cách tìm và kiểm tra các lỗ hổng XSS
+- Phần lớn các lỗ hổng XSS có thể được tìm thấy một cách nhanh chóng và đáng tin cậy bằng cách sử dụng trình quét lỗ hổng web của Burp Suite.
+- Việc kiểm tra thủ công đối với reflected XSS và stored XSS thường bao gồm việc gửi một số dữ liệu đầu vào đơn giản, duy nhất (chẳng hạn như một chuỗi ký tự chữ và số ngắn) vào mọi điểm nhập liệu trong ứng dụng, xác định tất cả các vị trí mà dữ liệu đầu vào đã gửi được trả về trong các phản hồi HTTP, sau đó kiểm tra từng vị trí riêng lẻ để xác định xem liệu dữ liệu đầu vào được tạo phù hợp có thể được sử dụng để thực thi JavaScript tùy ý hay không. Bằng cách này, bạn có thể xác định được ngữ cảnh mà XSS xảy ra và lựa chọn một payload phù hợp để khai thác nó.
+- Việc kiểm tra thủ công đối với DOM-based XSS phát sinh từ các tham số URL cũng bao gồm một quy trình tương tự: đặt một dữ liệu đầu vào đơn giản, duy nhất vào tham số, sử dụng công cụ dành cho nhà phát triển của trình duyệt (browser's developer tools) để tìm kiếm dữ liệu đầu vào này trong DOM và kiểm tra từng vị trí để xác định xem nó có thể bị khai thác hay không. Tuy nhiên, những loại DOM XSS khác sẽ khó phát hiện hơn. Để tìm các lỗ hổng DOM-based XSS trong những dữ liệu đầu vào không dựa trên URL (chẳng hạn như document.cookie) hoặc những điểm tiếp nhận dữ liệu không dựa trên HTML (chẳng hạn như setTimeout), không có phương pháp nào thay thế được việc xem xét mã JavaScript, vốn có thể tiêu tốn rất nhiều thời gian. Trình quét lỗ hổng web của Burp Suite kết hợp phân tích tĩnh và phân tích động JavaScript để tự động hóa việc phát hiện các lỗ hổng DOM-based một cách đáng tin cậy.
+#### 7.1 Content security policy
