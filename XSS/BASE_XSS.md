@@ -1,1 +1,13 @@
-
+### 1. Cross-site scripting (XSS) là gì?
+- Cross-site scripting (còn được gọi là XSS) là một lỗ hổng bảo mật web cho phép kẻ tấn công xâm phạm các tương tác của người dùng với một ứng dụng dễ bị tổn thương. Nó cho phép kẻ tấn công vượt qua chính sách cùng nguồn (Same-Origin Policy), vốn được thiết kế để tách biệt các website khác nhau với nhau. Các lỗ hổng Cross-site scripting thường cho phép kẻ tấn công giả mạo người dùng hợp lệ, thực hiện bất kỳ hành động nào mà người dùng đó có thể thực hiện và truy cập bất kỳ dữ liệu nào mà người dùng có quyền truy cập. Nếu người dùng nạn nhân có quyền truy cập đặc biệt trong ứng dụng, thì kẻ tấn công có thể giành được toàn quyền kiểm soát tất cả chức năng và dữ liệu của ứng dụng.
+### 2. XSS hoạt động như thế nào?
+- Cross-site scripting hoạt động bằng cách thao túng một website dễ bị tổn thương để website đó trả về JavaScript độc hại cho người dùng. Khi mã độc được thực thi bên trong trình duyệt của nạn nhân, kẻ tấn công có thể hoàn toàn kiểm soát các tương tác của họ với ứng dụng.
+### 3. Bằng chứng khái niệm XSS
+- Bạn có thể xác nhận hầu hết các loại lỗ hổng XSS bằng cách chèn một payload khiến chính trình duyệt của bạn thực thi một đoạn JavaScript tùy ý. Từ lâu, việc sử dụng hàm `alert()` đã trở thành thông lệ phổ biến cho mục đích này vì nó ngắn gọn, vô hại và rất dễ nhận biết khi được gọi thành công. Trên thực tế, bạn giải quyết phần lớn các bài lab XSS bằng cách gọi `alert()` trong trình duyệt của nạn nhân giả lập.
+- Đáng tiếc, nếu bạn sử dụng Chrome thì sẽ có một vấn đề nhỏ. Kể từ phiên bản 92 (ngày 20 tháng 7 năm 2021), các iframe khác nguồn (cross-origin iframe) bị ngăn không cho gọi `alert()`. Vì chúng được sử dụng để xây dựng một số cuộc tấn công XSS nâng cao hơn, đôi khi bạn sẽ cần sử dụng một payload PoC thay thế. Trong trường hợp này, chúng tôi khuyến nghị sử dụng hàm `print()`. Nếu bạn quan tâm đến việc tìm hiểu thêm về thay đổi này và lý do tại sao chúng tôi thích sử dụng `print()`, hãy xem bài viết trên blog của chúng tôi về chủ đề này.
+- Vì nạn nhân giả lập trong các bài lab của chúng tôi sử dụng Chrome, chúng tôi đã điều chỉnh những bài lab bị ảnh hưởng để chúng cũng có thể được giải quyết bằng cách sử dụng `print()`. Chúng tôi đã ghi chú điều này trong phần hướng dẫn tại những nơi có liên quan.
+### 4. Các loại hình tấn công XSS
+- Có ba loại tấn công XSS chính. Bao gồm:
+  - Reflected XSS, trong đó script độc hại xuất phát từ yêu cầu HTTP hiện tại.
+  - Stored XSS, trong đó script độc hại xuất phát từ cơ sở dữ liệu của website.
+  - DOM-based XSS, trong đó lỗ hổng tồn tại trong mã phía client thay vì mã phía server.
