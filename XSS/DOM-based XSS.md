@@ -1,6 +1,6 @@
 ## 1. DOM-based XSS là gì?
 - Các lỗ hổng DOM-based XSS thường phát sinh khi JavaScript lấy dữ liệu từ một nguồn (source) do kẻ tấn công kiểm soát, chẳng hạn như URL, rồi truyền dữ liệu đó đến một điểm tiếp nhận (sink) hỗ trợ thực thi mã động, chẳng hạn như `eval()` hoặc `innerHTML`. Điều này cho phép kẻ tấn công thực thi JavaScript độc hại, từ đó thường có thể chiếm quyền kiểm soát tài khoản của những người dùng khác.
-= Để thực hiện một cuộc tấn công DOM-based XSS, bạn cần đưa dữ liệu vào một source để dữ liệu đó được truyền đến một sink và gây ra việc thực thi JavaScript tùy ý.
+- Để thực hiện một cuộc tấn công DOM-based XSS, bạn cần đưa dữ liệu vào một source để dữ liệu đó được truyền đến một sink và gây ra việc thực thi JavaScript tùy ý.
 - Source phổ biến nhất của DOM XSS là URL, thường được truy cập thông qua đối tượng window.location. Kẻ tấn công có thể tạo một liên kết để gửi nạn nhân đến một trang dễ bị tấn công, trong đó payload được đặt trong phần query string và fragment của URL. Trong một số trường hợp nhất định, chẳng hạn như khi nhắm mục tiêu vào một trang 404 hoặc một trang web chạy PHP, payload cũng có thể được đặt trong đường dẫn (path).
 - Để tìm hiểu lời giải thích chi tiết về luồng truyền dữ liệu (taint flow) giữa các source và sink, vui lòng tham khảo trang DOM-based vulnerabilities.
 ## 2. Cách kiểm tra các lỗ hổng DOM-based Cross-Site Scripting
